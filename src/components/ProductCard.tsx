@@ -8,8 +8,8 @@ type ProductCardProps = {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/80 bg-white shadow-sm shadow-slate-200/60 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/50">
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 sm:aspect-[5/4]">
+    <article className="group flex h-full min-w-0 max-w-full flex-col overflow-hidden rounded-[1.5rem] border border-white/80 bg-white shadow-sm shadow-slate-200/60 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/50">
+      <div className="relative h-48 max-w-full overflow-hidden bg-slate-100 sm:aspect-[5/4] sm:h-auto">
         <img
           src={product.image}
           alt={product.name}
@@ -24,17 +24,17 @@ export function ProductCard({ product }: ProductCardProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div>
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+        <div className="min-w-0">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">{product.category}</p>
           <h3 className="mt-2 text-lg font-extrabold leading-tight text-slate-950 sm:text-xl">{product.name}</h3>
           <p className="mt-2 text-sm font-medium leading-6 text-slate-500">{product.description}</p>
         </div>
 
-        <div className="mt-auto flex flex-col gap-3 pt-4">
+        <div className="mt-auto flex min-w-0 flex-col gap-3 pt-4">
           <strong className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">{formatARS(product.price)}</strong>
           <a
-            className="inline-flex min-h-10 items-center justify-center rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-600/15 transition hover:bg-emerald-700 sm:rounded-full"
+            className="inline-flex min-h-10 max-w-full items-center justify-center rounded-2xl bg-emerald-600 px-4 py-2.5 text-center text-sm font-bold text-white shadow-md shadow-emerald-600/15 transition hover:bg-emerald-700 sm:rounded-full"
             href={createWhatsAppLink(business.whatsapp, createProductMessage(product))}
             target="_blank"
             rel="noreferrer"

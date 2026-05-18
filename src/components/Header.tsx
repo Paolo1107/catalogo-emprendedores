@@ -8,20 +8,20 @@ type HeaderProps = {
 
 export function Header({ search, onSearchChange }: HeaderProps) {
   return (
-    <header className="z-30 border-b border-white/70 bg-white/85 shadow-sm shadow-slate-200/40 backdrop-blur-xl lg:sticky lg:top-0">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div className="flex items-center gap-3">
+    <header className="z-30 max-w-full border-b border-white/70 bg-white/85 shadow-sm shadow-slate-200/40 backdrop-blur-xl lg:sticky lg:top-0">
+      <div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-xs font-extrabold text-white shadow-md shadow-slate-950/10 sm:h-11 sm:w-11 sm:text-sm">
             CE
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.24em] text-emerald-700">Tienda online</p>
-            <h1 className="text-xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{business.name}</h1>
+            <h1 className="truncate text-xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">{business.name}</h1>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:min-w-[580px]">
-          <label className="relative flex-1">
+        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center lg:min-w-[580px]">
+          <label className="relative min-w-0 flex-1">
             <span className="sr-only">Buscar productos</span>
             <input
               value={search}

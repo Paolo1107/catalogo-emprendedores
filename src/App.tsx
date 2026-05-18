@@ -25,18 +25,18 @@ function App() {
   })
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,#fff7ed_0,#f8fafc_34%,#eef2ff_100%)] text-slate-900">
+    <div className="min-h-screen max-w-full overflow-x-hidden bg-[radial-gradient(circle_at_top_left,#fff7ed_0,#f8fafc_34%,#eef2ff_100%)] text-slate-900">
       <Header search={search} onSearchChange={setSearch} />
 
-      <main className="mx-auto max-w-7xl px-4 py-4 pb-20 sm:px-6 sm:py-7 lg:px-8">
-        <section className="grid gap-4 lg:grid-cols-[260px_1fr] lg:gap-7">
+      <main className="mx-auto w-full max-w-7xl overflow-x-hidden px-4 py-4 pb-20 sm:px-6 sm:py-7 lg:px-8">
+        <section className="grid min-w-0 gap-4 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-7">
           <CategoryMenu categories={categories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
 
-          <div className="space-y-4 sm:space-y-6">
+          <div className="min-w-0 space-y-4 sm:space-y-6">
             <PromoBanner />
 
-            <section className="flex flex-col gap-3 rounded-[1.5rem] border border-white/80 bg-white/80 p-4 shadow-sm shadow-slate-200/60 backdrop-blur sm:flex-row sm:items-end sm:justify-between sm:p-5">
-              <div>
+            <section className="flex min-w-0 flex-col gap-3 rounded-[1.5rem] border border-white/80 bg-white/80 p-4 shadow-sm shadow-slate-200/60 backdrop-blur sm:flex-row sm:items-end sm:justify-between sm:p-5">
+              <div className="min-w-0">
                 <p className="text-sm font-bold text-emerald-700">{business.tagline}</p>
                 <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Productos destacados</h2>
               </div>
